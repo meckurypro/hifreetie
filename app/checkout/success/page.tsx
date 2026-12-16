@@ -35,7 +35,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
       <Shell tone="ok" title={`Thank you, ${first}`} body={order.has_physical ? "Your payment is confirmed. We will contact you to arrange delivery." : "Your payment is confirmed. We will contact you to confirm your booking."}>
         <ClearCartOnPaid />
         <Receipt order={order} items={items ?? []} />
-        <p className="mt-6 text-sm text-charcoal/70">A receipt from Paystack has been sent to {order.customer_email}.</p>
+        <p className="mt-6 text-sm text-charcoal/85">A receipt from Paystack has been sent to {order.customer_email}.</p>
       </Shell>
     );
   }
@@ -56,8 +56,8 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
 
 function Receipt({ order, items }: { order: { reference: string; total_kobo: number }; items: { name_snapshot: string; quantity: number; line_total_kobo: number }[] }) {
   return (
-    <div className="mt-8 rounded-3xl bg-paper p-6 text-left">
-      <p className="text-sm text-charcoal/65">Order reference</p>
+    <div className="mt-8 rounded-[3px] bg-paper p-6 text-left">
+      <p className="text-sm text-charcoal/85">Order reference</p>
       <p className="font-display text-2xl tracking-wide">{order.reference}</p>
       <ul className="mt-4 divide-y divide-forest/10 text-sm">
         {items.map((i, n) => (<li key={n} className="flex justify-between gap-4 py-2.5"><span>{i.name_snapshot} × {i.quantity}</span><span className="tabular-nums">{formatNaira(i.line_total_kobo)}</span></li>))}
@@ -73,7 +73,7 @@ function Shell({ title, body, tone, children }: { title: string; body: string; t
       <div className="mx-auto max-w-xl text-center">
         {tone === "ok" && <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold text-ink"><CheckIcon className="h-7 w-7" /></span>}
         <h1 className="mt-6 text-4xl sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-lg text-charcoal/75">{body}</p>
+        <p className="mt-3 text-lg text-charcoal/85">{body}</p>
         {children}
         <Link href="/" className="mt-8 inline-block text-sm text-forest underline decoration-gold decoration-2 underline-offset-4">Back to home</Link>
       </div>

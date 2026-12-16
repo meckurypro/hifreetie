@@ -5,21 +5,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#06231A",
-        deep: "#0B3A29",
-        forest: "#0F5132",
-        leaf: "#1E7A47",
-        gold: { DEFAULT: "#C9A24B", light: "#E8D39A", dark: "#9C7A2C" },
-        champagne: "#F1E4BC",
-        ivory: "#FBF7EC",
-        paper: "#F4EEDC",
-        charcoal: "#1B2420",
+        ink: "#052A1D",
+        deep: "#083526",
+        forest: "#0E4A33",
+        leaf: "#2C7A50",
+        gold: { DEFAULT: "#C2A05A", light: "#E6D3A3", dark: "#7C5F22" },
+        champagne: "#E9EFE8",
+        ivory: "#FCFDFB",
+        paper: "#F2F5F0",
+        charcoal: "#23302A",
       },
       fontFamily: {
-        display: ['"Fraunces Variable"', "Georgia", "serif"],
-        sans: ['"Instrument Sans Variable"', "system-ui", "sans-serif"],
+        display: ["Marcellus", '"Mulish Variable"', "Georgia", "serif"],
+        sans: ['"Mulish Variable"', "system-ui", "sans-serif"],
       },
-      maxWidth: { page: "1240px" },
+      maxWidth: { page: "1200px" },
       keyframes: {
         draw: { from: { strokeDashoffset: "1" }, to: { strokeDashoffset: "0" } },
         rise: { from: { opacity: "0", transform: "translateY(14px)" }, to: { opacity: "1", transform: "none" } },

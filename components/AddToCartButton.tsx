@@ -32,10 +32,10 @@ export function AddToCartButton({ line, label = "Add to cart", className = "btn-
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="inline-flex h-12 items-center self-start rounded-full border border-forest/25 bg-white">
-        <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-12 w-12 place-items-center rounded-full hover:bg-forest/10"><MinusIcon className="h-4 w-4" /></button>
+      <div className="inline-flex h-12 items-center self-start rounded-[3px] border border-charcoal/45 bg-white">
+        <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-12 w-12 place-items-center rounded-[3px] hover:bg-forest/10"><MinusIcon className="h-4 w-4" /></button>
         <span className="min-w-8 text-center font-medium tabular-nums" aria-live="polite">{qty}</span>
-        <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(50, q + 1))} className="grid h-12 w-12 place-items-center rounded-full hover:bg-forest/10"><PlusIcon className="h-4 w-4" /></button>
+        <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(50, q + 1))} className="grid h-12 w-12 place-items-center rounded-[3px] hover:bg-forest/10"><PlusIcon className="h-4 w-4" /></button>
       </div>
       {button}
     </div>

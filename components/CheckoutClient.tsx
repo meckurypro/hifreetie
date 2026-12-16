@@ -56,7 +56,7 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
     return (
       <div className="mx-auto max-w-lg py-16 text-center">
         <h2 className="font-display text-4xl">Your cart is empty</h2>
-        <p className="mt-3 text-charcoal/70">Add something first, then come back to pay.</p>
+        <p className="mt-3 text-charcoal/85">Add something first, then come back to pay.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/shop" className="btn-ink">Shop supplements</Link>
           <Link href="/services" className="btn-dark-outline">View services</Link>
@@ -70,7 +70,7 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
       <div className="space-y-10">
         <section aria-labelledby="co-contact">
           <h2 id="co-contact" className="font-display text-2xl">Your details</h2>
-          <p className="mt-1 text-sm text-charcoal/65">We use these to confirm your order and to reach you about delivery or your booking.</p>
+          <p className="mt-1 text-sm text-charcoal/85">We use these to confirm your order and to reach you about delivery or your booking.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2"><label className="label" htmlFor="co-name">Full name</label><input id="co-name" name="name" required autoComplete="name" className="field" /></div>
             <div><label className="label" htmlFor="co-email">Email</label><input id="co-email" name="email" type="email" required autoComplete="email" inputMode="email" className="field" /></div>
@@ -101,20 +101,20 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-3xl bg-paper p-6 sm:p-7">
+        <div className="rounded-[3px] bg-paper p-6 sm:p-7">
           <h2 className="font-display text-2xl">Order summary</h2>
           <ul className="mt-4 divide-y divide-forest/10">
             {lines.map((l) => (
               <li key={`${l.kind}:${l.id}`} className="flex items-start justify-between gap-4 py-4">
                 <div>
-                  <p className="font-medium text-ink">{l.name}</p>
-                  <p className="text-sm text-charcoal/60">{formatNaira(l.unitKobo)} {l.kind === "service" ? `· ${l.meta ?? "service"}` : ""}</p>
+                  <p className="font-bold text-ink">{l.name}</p>
+                  <p className="text-sm text-charcoal/85">{formatNaira(l.unitKobo)} {l.kind === "service" ? `${l.meta ?? "service"}` : ""}</p>
                   <div className="mt-2 flex items-center gap-3 text-sm">
                     <label className="sr-only" htmlFor={`q-${l.id}`}>Quantity for {l.name}</label>
                     <select id={`q-${l.id}`} value={l.quantity} onChange={(e) => setQuantity(l.kind, l.id, Number(e.target.value))} className="rounded-lg border border-forest/20 bg-white px-2 py-1.5 text-base">
                       {Array.from({ length: l.kind === "service" ? 10 : 20 }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}
                     </select>
-                    <button type="button" onClick={() => remove(l.kind, l.id)} className="min-h-10 text-charcoal/60 underline-offset-4 hover:text-ink hover:underline">Remove</button>
+                    <button type="button" onClick={() => remove(l.kind, l.id)} className="min-h-10 text-charcoal/85 underline-offset-4 hover:text-ink hover:underline">Remove</button>
                   </div>
                 </div>
                 <p className="font-medium tabular-nums">{formatNaira(l.unitKobo * l.quantity)}</p>
@@ -122,24 +122,24 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
             ))}
           </ul>
           <dl className="mt-2 space-y-2 border-t border-forest/15 pt-4 text-sm">
-            <div className="flex justify-between"><dt className="text-charcoal/70">Subtotal</dt><dd className="tabular-nums">{formatNaira(subtotalKobo)}</dd></div>
-            {hasPhysical && <div className="flex justify-between"><dt className="text-charcoal/70">Delivery</dt><dd className="tabular-nums">{fee ? formatNaira(fee) : "Free"}</dd></div>}
-            <div className="flex items-baseline justify-between pt-2"><dt className="font-medium text-ink">Total</dt><dd className="font-display text-3xl tabular-nums text-ink">{formatNaira(total)}</dd></div>
+            <div className="flex justify-between"><dt className="text-charcoal/85">Subtotal</dt><dd className="tabular-nums">{formatNaira(subtotalKobo)}</dd></div>
+            {hasPhysical && <div className="flex justify-between"><dt className="text-charcoal/85">Delivery</dt><dd className="tabular-nums">{fee ? formatNaira(fee) : "Free"}</dd></div>}
+            <div className="flex items-baseline justify-between pt-2"><dt className="font-bold text-ink">Total</dt><dd className="text-2xl font-bold tabular-nums text-ink">{formatNaira(total)}</dd></div>
           </dl>
 
           <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div className="mt-6 space-y-3 text-sm text-charcoal/80">
-            <label className="flex items-start gap-3"><input type="checkbox" name="terms" required className="mt-1 h-5 w-5 accent-forest" />
+            <label className="flex items-start gap-3"><input type="checkbox" name="terms" required className="mt-1 h-6 w-6 shrink-0 accent-forest" />
               <span>I agree to the <Link href="/terms" target="_blank" className="underline decoration-gold underline-offset-4">Terms of Service</Link>, <Link href="/privacy" target="_blank" className="underline decoration-gold underline-offset-4">Privacy Policy</Link> and <Link href="/refunds" target="_blank" className="underline decoration-gold underline-offset-4">Refunds policy</Link>.</span></label>
-            <label className="flex items-start gap-3"><input type="checkbox" name="marketing" className="mt-1 h-5 w-5 accent-forest" /><span>Send me occasional offers and news (optional).</span></label>
+            <label className="flex items-start gap-3"><input type="checkbox" name="marketing" className="mt-1 h-6 w-6 shrink-0 accent-forest" /><span>Send me occasional offers and news (optional).</span></label>
           </div>
 
-          {!ordersOpen && <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">Online orders are paused right now. Please contact us and we will help you directly.</p>}
-          {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+          {!ordersOpen && <p role="alert" className="mt-4 rounded-[3px] bg-amber-50 px-4 py-3 text-sm text-amber-900">Online orders are paused right now. Please contact us and we will help you directly.</p>}
+          {error && <p role="alert" className="mt-4 rounded-[3px] bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
           <button type="submit" disabled={busy || !ordersOpen} className="btn-ink mt-5 w-full !min-h-[54px]">
             <LockIcon className="h-5 w-5" /> {busy ? "Redirecting to Paystack…" : `Pay ${formatNaira(total)}`}
           </button>
-          <p className="mt-3 text-center text-xs text-charcoal/60">Secure payment by Paystack. We never see or store your card details.</p>
+          <p className="mt-3 text-center text-sm text-charcoal/85">Secure payment by Paystack. We never see or store your card details.</p>
         </div>
       </aside>
     </form>

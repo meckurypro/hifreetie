@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/fraunces/opsz-italic.css";
-import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/marcellus/400.css";
+import "@fontsource-variable/mulish/wght.css";
 import "./globals.css";
 import { siteConfig } from "@/lib/config";
 import { CartProvider } from "@/components/CartProvider";
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06231A",
+  themeColor: "#052A1D",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-NG">
       <body>
         <CartProvider>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
             Skip to content
           </a>
           <Header />

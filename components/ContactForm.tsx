@@ -35,10 +35,10 @@ export function ContactForm({ defaultTopic = "General enquiry", dark = false }: 
 
   if (state === "sent") {
     return (
-      <div role="status" className={`rounded-3xl p-8 ${dark ? "bg-ivory/10 text-ivory" : "bg-paper"}`}>
+      <div role="status" className={`rounded-[3px] p-8 ${dark ? "bg-ivory/10 text-ivory" : "bg-paper"}`}>
         <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-ink"><CheckIcon className="h-6 w-6" /></span>
         <h3 className={`mt-5 font-display text-3xl ${dark ? "!text-ivory" : ""}`}>Message received</h3>
-        <p className={`mt-2 ${dark ? "text-ivory/75" : "text-charcoal/75"}`}>Thank you. We will reply by email or phone as soon as we can.</p>
+        <p className={`mt-2 ${dark ? "text-ivory/85" : "text-charcoal/85"}`}>Thank you. We will reply by email or phone as soon as we can.</p>
       </div>
     );
   }
@@ -57,11 +57,11 @@ export function ContactForm({ defaultTopic = "General enquiry", dark = false }: 
       </div>
       <div><label className={lab} htmlFor="cf-message">How can we help?</label><textarea id="cf-message" name="message" required rows={5} className="field resize-y" /></div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <label className={`flex items-start gap-3 text-sm ${dark ? "text-ivory/80" : "text-charcoal/80"}`}>
-        <input type="checkbox" name="accept" required className="mt-1 h-5 w-5 accent-forest" />
+      <label className={`flex items-start gap-3 ${dark ? "text-ivory/80" : "text-charcoal/80"}`}>
+        <input type="checkbox" name="accept" required className="mt-1 h-6 w-6 shrink-0 accent-forest" />
         <span>I agree that Hifreety may use my details to reply to this enquiry, as described in the <a href="/privacy" className="underline decoration-gold underline-offset-4">Privacy Policy</a>.</span>
       </label>
-      {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-[3px] bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
       <button type="submit" disabled={state === "sending"} className={dark ? "btn-gold" : "btn-ink"}>{state === "sending" ? "Sending…" : "Send message"}</button>
     </form>
   );

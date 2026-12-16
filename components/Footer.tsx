@@ -2,44 +2,35 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { siteConfig, telHref, whatsappHref } from "@/lib/config";
 
-const cols = [
-  { title: "Shop", links: [["Herbal supplements", "/shop"], ["Professional services", "/services"]] },
-  { title: "Company", links: [["About Hifreety", "/about"], ["Contact", "/contact"]] },
-  { title: "Legal", links: [["Terms of service", "/terms"], ["Privacy policy", "/privacy"], ["Refunds and returns", "/refunds"], ["Shipping and delivery", "/shipping"], ["Health disclaimer", "/disclaimer"]] },
+const COLS: { title: string; links: [string, string][] }[] = [
+  { title: "Explore", links: [["Shop", "/shop"], ["Services", "/services"], ["About us", "/about"], ["Contact", "/contact"]] },
+  { title: "Good to know", links: [["Delivery", "/shipping"], ["Refunds and returns", "/refunds"], ["Health disclaimer", "/disclaimer"], ["Terms of service", "/terms"], ["Privacy policy", "/privacy"]] },
 ];
+const link = "inline-flex min-h-11 items-center text-ivory/85 underline-offset-4 hover:text-gold-light hover:underline";
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 bg-ink text-ivory/80">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_2fr]">
+    <footer className="bg-ink text-ivory/85">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr] lg:gap-20">
         <div>
           <Logo tone="light" />
-          <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-ivory">{siteConfig.tagline}</p>
-          <address className="mt-6 space-y-1.5 text-sm not-italic text-ivory/70">
-            <p>{siteConfig.address}</p>
-            <p><a className="hover:text-gold-light" href={telHref(siteConfig.phone)}>{siteConfig.phone}</a></p>
-            <p><a className="hover:text-gold-light" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
-            <p><a className="hover:text-gold-light" href={whatsappHref(siteConfig.phone)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
+          <p className="mt-6 max-w-xs font-display text-2xl leading-snug text-ivory">{siteConfig.motto}</p>
+          <address className="mt-6 grid not-italic">
+            <a className={link} href={telHref(siteConfig.phone)}>{siteConfig.phone}</a>
+            <a className={link} href={whatsappHref(siteConfig.phone)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a className={`${link} break-all`} href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            <p className="mt-2 max-w-xs leading-relaxed">{siteConfig.address}</p>
           </address>
         </div>
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-          {cols.map((c) => (
-            <div key={c.title}>
-              <h2 className="font-sans text-sm font-semibold text-gold-light">{c.title}</h2>
-              <ul className="mt-4 space-y-3 text-[0.95rem]">
-                {c.links.map(([label, href]) => (
-                  <li key={href}><Link href={href} className="transition-colors hover:text-gold-light">{label}</Link></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        {COLS.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <h2 className="text-xl !text-gold-light">{c.title}</h2>
+            <ul className="mt-3">{c.links.map(([l, h]) => <li key={h}><Link href={h} className={link}>{l}</Link></li>)}</ul>
+          </nav>
+        ))}
       </div>
-      <div className="border-t border-ivory/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs text-ivory/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.legalName}. RC {siteConfig.rc}. Registered in Nigeria.</p>
-          <p>Payments are processed securely by Paystack.</p>
-        </div>
+      <div className="border-t border-ivory/15">
+        <p className="container-page py-6 text-sm leading-relaxed text-ivory/85">© {new Date().getFullYear()} {siteConfig.legalName}, RC {siteConfig.rc}, registered in Nigeria. Payments are processed by Paystack.</p>
       </div>
     </footer>
   );
