@@ -2,7 +2,9 @@ export type Product = {
   id: string; slug: string; name: string; tagline: string; description: string; category: string;
   art: "leaf" | "capsule" | "tea" | "powder" | "flower"; image_url: string | null; size_label: string | null;
   ingredients: string | null; usage_notes: string | null; nafdac_number: string | null;
-  price_kobo: number; compare_at_kobo: number | null; stock: number | null;
+  brand: string | null; highlights: string[]; cautions: string | null;
+  /** null = price on request */
+  price_kobo: number | null; compare_at_kobo: number | null; stock: number | null;
   is_featured: boolean; display_order: number;
 };
 export type Service = {

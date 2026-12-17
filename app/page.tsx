@@ -9,7 +9,7 @@ import { getProducts } from "@/lib/data";
 export const revalidate = 60;
 
 const DIVISIONS = [
-  { Icon: Leaf, name: "Herbal wellness", text: "Teas, powders and capsules", href: "/shop" },
+  { Icon: Leaf, name: "Herbal wellness", text: "Drinks, tonics and capsules", href: "/shop" },
   { Icon: Plane, name: "Travel and tours", text: "Trips planned around your budget", href: "/services#trip-planning-session" },
   { Icon: CalendarHeart, name: "Event planning", text: "Weddings, ceremonies and company events", href: "/services#event-planning-consultation" },
   { Icon: UtensilsCrossed, name: "Food and catering", text: "Catering for events, offices and homes", href: "/services#catering-quote" },

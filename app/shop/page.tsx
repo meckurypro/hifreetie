@@ -8,7 +8,7 @@ import { TalkToUs } from "@/components/TalkToUs";
 export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Herbal supplements",
-  description: "Shop herbal teas, powders and capsules from Hifreety Resources Ltd. Pay securely online with Paystack.",
+  description: "Herbal drinks, tonics, capsules and tablets from Hifreety Resources Ltd in Lagos.",
   alternates: { canonical: "/shop" },
 };
 
@@ -16,7 +16,7 @@ export default async function ShopPage() {
   const products = await getProducts();
   return (
     <>
-      <PageHero title="Herbal shop" intro="Teas, powders and capsules made from familiar plants. Order online and we arrange delivery." />
+      <PageHero title="Herbal shop" intro="Herbal drinks, tonics, capsules and tablets. Open any product to see what is in it and how to use it." />
       <section className="container-page py-16 sm:py-20">
         {products.length === 0 ? (
           <p className="py-16 text-center text-lg text-charcoal/85">Our shelf is being restocked. <Link href="/contact" className="underline decoration-gold underline-offset-4">Contact us</Link> to ask about availability.</p>

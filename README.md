@@ -31,3 +31,7 @@ npm run dev
 ## Design
 Deep emerald and gold, generous space, square edges. Headings are Marcellus, text is Mulish (both self-hosted; prices always use Mulish because Marcellus has no naira sign). Colours live in `tailwind.config.ts`.
 The gold ribbon (`components/GoldRibbon.tsx`) is drawn from the logo's swoosh. Products without a photo show a line drawing (`components/ProductArt.tsx`); set `image_url` and the photo replaces it.
+
+## Adding a product
+Add a row to `site_products`; its page appears at `/shop/<slug>`. Leave `price_kobo` empty to show "Price on request" (prices are in kobo: ₦6,500 = 650000). Blank lines in `description` start a new paragraph, `highlights` is the tick list, `cautions` fills the "Before you take it" box, and `nafdac_number` shows when set. Photos go in `public/products` (4:5 portrait).
+Do not write that a product treats, prevents or cures an illness: NAFDAC's Herbal Medicine and Related Products Advertisement Regulations 2021 do not allow it for listed diseases.

@@ -2,7 +2,7 @@ import { publicClient } from "@/lib/supabase/public";
 import type { Product, Service } from "@/lib/types";
 
 const PRODUCT_COLS =
-  "id,slug,name,tagline,description,category,art,image_url,size_label,ingredients,usage_notes,nafdac_number,price_kobo,compare_at_kobo,stock,is_featured,display_order";
+  "id,slug,name,tagline,description,category,art,image_url,size_label,ingredients,usage_notes,nafdac_number,brand,highlights,cautions,price_kobo,compare_at_kobo,stock,is_featured,display_order";
 const SERVICE_COLS =
   "id,slug,name,division,summary,description,includes,duration_label,delivery_mode,price_kobo,price_unit,display_order";
 
