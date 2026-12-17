@@ -29,11 +29,11 @@ npm run dev
 ```
 
 ## Design
-Deep emerald and gold, generous space, square edges. Headings are Marcellus, text is Mulish (both self-hosted; prices always use Mulish because Marcellus has no naira sign). Colours live in `tailwind.config.ts`.
+Deep emerald and gold, generous space, and one colour mood per line of work (`tone` in `lib/divisions.ts`). Headings are Cormorant Garamond, text is DM Sans (both self-hosted; DM Sans has no naira sign, so that character comes from Mulish). Base colours live in `tailwind.config.ts`.
 The gold ribbon (`components/GoldRibbon.tsx`) is drawn from the logo's swoosh. Products without a photo show a line drawing (`components/ProductArt.tsx`); set `image_url` and the photo replaces it.
 
 ## Services
-Each line of work has its own page at `/services/<slug>`. They are listed in `lib/divisions.ts`; a service in `site_services` appears on the page whose `db` value matches its `division`. `/services/<service slug>` redirects to that service on its page.
+Each line of work has its own page at `/services/<slug>`. They are listed in `lib/divisions.ts`; a service in `site_services` appears on the page whose `db` value matches its `division`. Photos for the service cards and pages are set in the Hifreety admin console (Website, then Photos) and stored in `site_settings` under `service_photos`; without one, the artwork in `components/DivisionArt.tsx` shows. `/services/<service slug>` redirects to that service on its page.
 
 ## Adding a product
 Use the Hifreety admin console: Website, then Products, then Add product. The page appears at `/shop/<slug>` within a minute or two. Photos uploaded there are stored in the Supabase `site-media` bucket; the first 14 products use files in `public/products`.

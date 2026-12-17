@@ -7,7 +7,7 @@ import { AddToCartButton } from "@/components/AddToCartButton";
 
 export function ProductVisual({ p, className = "" }: { p: Product; className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-[3px] ${ART_GROUND[p.art] ?? "bg-deep"} ${className}`}>
+    <div className={`relative overflow-hidden rounded-md ${ART_GROUND[p.art] ?? "bg-deep"} ${className}`}>
       {p.image_url ? (
         <Image src={p.image_url} alt={p.name} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
       ) : (

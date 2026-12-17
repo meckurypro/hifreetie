@@ -6,9 +6,9 @@ import { siteConfig, telHref, whatsappHref } from "@/lib/config";
 export function TalkToUs({ title = "Rather speak to someone?", text = "Call or message us. We will help you choose, order or book." }: { title?: string; text?: string }) {
   return (
     <section className="bg-champagne" aria-labelledby="talk">
-      <div className="container-page grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div className="container-page grid items-center gap-8 py-20 sm:py-28 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
-          <h2 id="talk" className="text-3xl sm:text-[2.6rem]">{title}</h2>
+          <h2 id="talk" className="text-[2.3rem] leading-[1.1] sm:text-[3.2rem]">{title}</h2>
           <p className="mt-3 max-w-lg text-lg leading-relaxed text-charcoal/90">{text}</p>
           <p className="mt-3"><Link href="/contact" className="inline-flex min-h-11 items-center font-bold text-forest underline decoration-gold decoration-2 underline-offset-4">Or send us a written message</Link></p>
         </div>

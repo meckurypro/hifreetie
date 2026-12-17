@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/marcellus/400.css";
+import "@fontsource-variable/dm-sans/wght.css";
+// DM Sans has no naira sign, so that one character comes from Mulish.
 import "@fontsource-variable/mulish/wght.css";
 import "./globals.css";
 import { siteConfig } from "@/lib/config";

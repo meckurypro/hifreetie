@@ -55,7 +55,7 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-lg py-16 text-center">
-        <h2 className="font-display text-4xl">Your cart is empty</h2>
+        <h2 className="font-display font-semibold text-4xl">Your cart is empty</h2>
         <p className="mt-3 text-charcoal/85">Add something first, then come back to pay.</p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/shop" className="btn-ink">Shop supplements</Link>
@@ -69,7 +69,7 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
     <form onSubmit={onSubmit} className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14" noValidate>
       <div className="space-y-10">
         <section aria-labelledby="co-contact">
-          <h2 id="co-contact" className="font-display text-2xl">Your details</h2>
+          <h2 id="co-contact" className="font-display font-semibold text-2xl">Your details</h2>
           <p className="mt-1 text-sm text-charcoal/85">We use these to confirm your order and to reach you about delivery or your booking.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2"><label className="label" htmlFor="co-name">Full name</label><input id="co-name" name="name" required autoComplete="name" className="field" /></div>
@@ -80,7 +80,7 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
 
         {hasPhysical && (
           <section aria-labelledby="co-delivery">
-            <h2 id="co-delivery" className="font-display text-2xl">Delivery address</h2>
+            <h2 id="co-delivery" className="font-display font-semibold text-2xl">Delivery address</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2"><label className="label" htmlFor="co-address">Street address</label><input id="co-address" name="address" required autoComplete="street-address" className="field" /></div>
               <div><label className="label" htmlFor="co-city">City or area</label><input id="co-city" name="city" required autoComplete="address-level2" className="field" /></div>
@@ -94,15 +94,15 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
         )}
 
         <section aria-labelledby="co-notes">
-          <h2 id="co-notes" className="font-display text-2xl">Anything we should know?</h2>
+          <h2 id="co-notes" className="font-display font-semibold text-2xl">Anything we should know?</h2>
           <label className="label mt-5" htmlFor="co-notes-field">Notes (optional)</label>
           <textarea id="co-notes-field" name="notes" rows={3} maxLength={1000} className="field resize-y" placeholder={hasPhysical ? "Delivery instructions, preferred call time…" : "Preferred date and time, number of attendees…"} />
         </section>
       </div>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-[3px] bg-paper p-6 sm:p-7">
-          <h2 className="font-display text-2xl">Order summary</h2>
+        <div className="rounded-md bg-paper p-6 sm:p-7">
+          <h2 className="font-display font-semibold text-2xl">Order summary</h2>
           <ul className="mt-4 divide-y divide-forest/10">
             {lines.map((l) => (
               <li key={`${l.kind}:${l.id}`} className="flex items-start justify-between gap-4 py-4">
@@ -134,8 +134,8 @@ export function CheckoutClient({ deliveryFeeKobo, ordersOpen }: { deliveryFeeKob
             <label className="flex items-start gap-3"><input type="checkbox" name="marketing" className="mt-1 h-6 w-6 shrink-0 accent-forest" /><span>Send me occasional offers and news (optional).</span></label>
           </div>
 
-          {!ordersOpen && <p role="alert" className="mt-4 rounded-[3px] bg-amber-50 px-4 py-3 text-sm text-amber-900">Online orders are paused right now. Please contact us and we will help you directly.</p>}
-          {error && <p role="alert" className="mt-4 rounded-[3px] bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+          {!ordersOpen && <p role="alert" className="mt-4 rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-900">Online orders are paused right now. Please contact us and we will help you directly.</p>}
+          {error && <p role="alert" className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
           <button type="submit" disabled={busy || !ordersOpen} className="btn-ink mt-5 w-full !min-h-[54px]">
             <LockIcon className="h-5 w-5" /> {busy ? "Redirecting to Paystack…" : `Pay ${formatNaira(total)}`}
           </button>

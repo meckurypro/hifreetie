@@ -16,7 +16,7 @@ export function Footer() {
       <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.1fr_.8fr_1fr] lg:gap-14">
         <div>
           <Logo tone="light" />
-          <p className="mt-6 max-w-xs font-display text-2xl leading-snug text-ivory">{siteConfig.motto}</p>
+          <p className="mt-6 max-w-xs font-display font-semibold text-2xl leading-snug text-ivory">{siteConfig.motto}</p>
           <address className="mt-6 grid not-italic">
             <a className={link} href={telHref(siteConfig.phone)}>{siteConfig.phone}</a>
             <a className={link} href={whatsappHref(siteConfig.phone)} target="_blank" rel="noopener noreferrer">WhatsApp</a>

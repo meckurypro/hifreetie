@@ -16,8 +16,8 @@ const config: Config = {
         charcoal: "#23302A",
       },
       fontFamily: {
-        display: ["Marcellus", '"Mulish Variable"', "Georgia", "serif"],
-        sans: ['"Mulish Variable"', "system-ui", "sans-serif"],
+        display: ['"Hifreety Display"', "Georgia", "serif"],
+        sans: ['"DM Sans Variable"', '"Mulish Variable"', "system-ui", "sans-serif"],
       },
       maxWidth: { page: "1200px" },
       keyframes: {

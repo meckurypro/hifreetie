@@ -56,9 +56,9 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
 
 function Receipt({ order, items }: { order: { reference: string; total_kobo: number }; items: { name_snapshot: string; quantity: number; line_total_kobo: number }[] }) {
   return (
-    <div className="mt-8 rounded-[3px] bg-paper p-6 text-left">
+    <div className="mt-8 rounded-md bg-paper p-6 text-left">
       <p className="text-sm text-charcoal/85">Order reference</p>
-      <p className="font-display text-2xl tracking-wide">{order.reference}</p>
+      <p className="font-display font-semibold text-2xl tracking-wide">{order.reference}</p>
       <ul className="mt-4 divide-y divide-forest/10 text-sm">
         {items.map((i, n) => (<li key={n} className="flex justify-between gap-4 py-2.5"><span>{i.name_snapshot} × {i.quantity}</span><span className="tabular-nums">{formatNaira(i.line_total_kobo)}</span></li>))}
       </ul>

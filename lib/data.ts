@@ -62,3 +62,17 @@ export async function getPublicSettings(): Promise<{ ordersOpen: boolean; delive
     return fallback;
   }
 }
+
+/** Photos for the service cards and pages, keyed by division slug (plus "herbal"). Set in the admin console. */
+export async function getServicePhotos(): Promise<Record<string, string>> {
+  try {
+    const db = publicClient();
+    if (!db) return {};
+    const { data, error } = await db.from("site_settings").select("value").eq("key", "service_photos").maybeSingle();
+    if (error) throw error;
+    return (data?.value as Record<string, string>) ?? {};
+  } catch (e) {
+    console.error("getServicePhotos failed", e);
+    return {};
+  }
+}

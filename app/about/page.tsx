@@ -23,11 +23,11 @@ export default function AboutPage() {
 
       <section className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div className="space-y-5 text-lg leading-relaxed text-charcoal/90">
-          <p className="font-display text-[1.7rem] leading-snug text-ink sm:text-3xl sm:leading-snug">Hifreety Resources Ltd works across travel, events, food, education, counselling, business services and herbal wellness.</p>
+          <p className="font-display font-semibold text-[1.7rem] leading-snug text-ink sm:text-3xl sm:leading-snug">Hifreety Resources Ltd works across travel, events, food, education, counselling, business services and herbal wellness.</p>
           <p>Whatever you come to us for, you deal with one team and one standard of care. We develop ventures that inspire confidence, promote growth and deliver lasting value.</p>
         </div>
         <dl className="space-y-6 border-l-2 border-gold pl-7">
-          <div><dt className="text-charcoal/85">Chief Executive Officer</dt><dd className="mt-1 font-display text-2xl leading-snug text-ink">{siteConfig.ceo}</dd></div>
+          <div><dt className="text-charcoal/85">Chief Executive Officer</dt><dd className="mt-1 font-display font-semibold text-2xl leading-snug text-ink">{siteConfig.ceo}</dd></div>
           <div><dt className="text-charcoal/85">Registered company</dt><dd className="mt-1 text-lg font-semibold text-ink">{siteConfig.legalName}, RC {siteConfig.rc}</dd></div>
           <div><dt className="text-charcoal/85">Office</dt><dd className="mt-1 text-lg font-semibold text-ink">{siteConfig.address}</dd></div>
         </dl>
@@ -43,7 +43,7 @@ export default function AboutPage() {
       <section className="container-page py-16 sm:py-24">
         <h2 className="text-3xl sm:text-[2.8rem]">What we stand for</h2>
         <dl className="mt-10 grid gap-x-16 sm:grid-cols-2">
-          {VALUES.map(([k, v]) => <div key={k} className="border-t border-forest/20 py-6"><dt className="font-display text-2xl text-ink">{k}</dt><dd className="mt-1.5 text-lg leading-relaxed text-charcoal/90">{v}</dd></div>)}
+          {VALUES.map(([k, v]) => <div key={k} className="border-t border-forest/20 py-6"><dt className="font-display font-semibold text-2xl text-ink">{k}</dt><dd className="mt-1.5 text-lg leading-relaxed text-charcoal/90">{v}</dd></div>)}
         </dl>
       </section>
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-ivory/90">Education is close to our hearts: nurturing children, supporting the teachers and caregivers around them, and equipping people with practical skills.</p>
             <Link href="/services/education" className="btn-gold mt-8 w-full sm:w-auto">See our training</Link>
           </div>
-          <ul className="border-b border-ivory/20">{LEARNING.map((t) => <li key={t} className="border-t border-ivory/20 py-4 font-display text-xl sm:text-2xl">{t}</li>)}</ul>
+          <ul className="border-b border-ivory/20">{LEARNING.map((t) => <li key={t} className="border-t border-ivory/20 py-4 font-display font-semibold text-xl sm:text-2xl">{t}</li>)}</ul>
         </div>
       </section>
 

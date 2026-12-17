@@ -26,9 +26,9 @@ export default async function ShopPage() {
           </div>
         )}
         <dl className="mt-20 grid gap-8 border-t border-forest/25 pt-10 leading-relaxed text-charcoal/90 md:grid-cols-3 md:gap-12">
-          <div><dt className="font-display text-2xl text-ink">Safe payment</dt><dd className="mt-2">You pay through Paystack. We never see your card details.</dd></div>
-          <div><dt className="font-display text-2xl text-ink">Delivery</dt><dd className="mt-2">We deliver across Nigeria. <Link href="/shipping" className="underline decoration-gold decoration-2 underline-offset-4">See how delivery works</Link>.</dd></div>
-          <div><dt className="font-display text-2xl text-ink">Use with care</dt><dd className="mt-2">Herbal supplements do not replace medical treatment. <Link href="/disclaimer" className="underline decoration-gold decoration-2 underline-offset-4">Read the health disclaimer</Link>.</dd></div>
+          <div><dt className="font-display font-semibold text-2xl text-ink">Safe payment</dt><dd className="mt-2">You pay through Paystack. We never see your card details.</dd></div>
+          <div><dt className="font-display font-semibold text-2xl text-ink">Delivery</dt><dd className="mt-2">We deliver across Nigeria. <Link href="/shipping" className="underline decoration-gold decoration-2 underline-offset-4">See how delivery works</Link>.</dd></div>
+          <div><dt className="font-display font-semibold text-2xl text-ink">Use with care</dt><dd className="mt-2">Herbal supplements do not replace medical treatment. <Link href="/disclaimer" className="underline decoration-gold decoration-2 underline-offset-4">Read the health disclaimer</Link>.</dd></div>
         </dl>
       </section>
       <TalkToUs />
