@@ -52,7 +52,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl !text-ivory sm:text-[2.8rem] sm:leading-tight">Learning that starts with the child</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-ivory/90">Education is close to our hearts: nurturing children, supporting the teachers and caregivers around them, and equipping people with practical skills.</p>
-            <Link href="/services#montessori-teacher-training" className="btn-gold mt-8 w-full sm:w-auto">See our training</Link>
+            <Link href="/services/education" className="btn-gold mt-8 w-full sm:w-auto">See our training</Link>
           </div>
           <ul className="border-b border-ivory/20">{LEARNING.map((t) => <li key={t} className="border-t border-ivory/20 py-4 font-display text-xl sm:text-2xl">{t}</li>)}</ul>
         </div>

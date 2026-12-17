@@ -56,7 +56,7 @@ export function CartDrawer() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between gap-3">
-                      <Link href={l.kind === "product" ? `/shop/${l.slug}` : `/services#${l.slug}`} onClick={closeDrawer} className="font-display text-lg leading-snug hover:text-forest">{l.name}</Link>
+                      <Link href={l.kind === "product" ? `/shop/${l.slug}` : `/services/${l.slug}`} onClick={closeDrawer} className="font-display text-lg leading-snug hover:text-forest">{l.name}</Link>
                       <p className="font-medium tabular-nums">{formatNaira(l.unitKobo * l.quantity)}</p>
                     </div>
                     <p className="mt-0.5 text-sm text-charcoal/85">{l.kind === "service" ? `Service, ${l.meta ?? ""}`.replace(/, $/, "") : l.meta}, {formatNaira(l.unitKobo)} each</p>

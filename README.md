@@ -32,6 +32,9 @@ npm run dev
 Deep emerald and gold, generous space, square edges. Headings are Marcellus, text is Mulish (both self-hosted; prices always use Mulish because Marcellus has no naira sign). Colours live in `tailwind.config.ts`.
 The gold ribbon (`components/GoldRibbon.tsx`) is drawn from the logo's swoosh. Products without a photo show a line drawing (`components/ProductArt.tsx`); set `image_url` and the photo replaces it.
 
+## Services
+Each line of work has its own page at `/services/<slug>`. They are listed in `lib/divisions.ts`; a service in `site_services` appears on the page whose `db` value matches its `division`. `/services/<service slug>` redirects to that service on its page.
+
 ## Adding a product
 Use the Hifreety admin console: Website, then Products, then Add product. The page appears at `/shop/<slug>` within a minute or two. Photos uploaded there are stored in the Supabase `site-media` bucket; the first 14 products use files in `public/products`.
 Do not write that a product treats, prevents or cures an illness: NAFDAC's Herbal Medicine and Related Products Advertisement Regulations 2021 do not allow it for listed diseases.
