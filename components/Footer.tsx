@@ -3,7 +3,7 @@ import { Logo } from "@/components/Logo";
 import { siteConfig, telHref, whatsappHref } from "@/lib/config";
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Explore", links: [["Shop", "/shop"], ["Services", "/services"], ["About us", "/about"], ["Contact", "/contact"]] },
+  { title: "Explore", links: [["Services", "/services"], ["Herbal shop", "/shop"], ["About us", "/about"], ["Contact", "/contact"]] },
   { title: "Good to know", links: [["Delivery", "/shipping"], ["Refunds and returns", "/refunds"], ["Health disclaimer", "/disclaimer"], ["Terms of service", "/terms"], ["Privacy policy", "/privacy"]] },
 ];
 const link = "inline-flex min-h-11 items-center text-ivory/85 underline-offset-4 hover:text-gold-light hover:underline";

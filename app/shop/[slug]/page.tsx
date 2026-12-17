@@ -6,7 +6,6 @@ import { formatNaira } from "@/lib/money";
 import { ProductVisual, ProductCard } from "@/components/ProductCard";
 import { ChevronIcon } from "@/components/Icons";
 import { AddToCartButton } from "@/components/AddToCartButton";
-import { AskPrice } from "@/components/AskPrice";
 import { CheckIcon, PhoneIcon } from "@/components/Icons";
 import { siteConfig, telHref } from "@/lib/config";
 
@@ -46,12 +45,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="text-4xl leading-tight sm:text-5xl">{p.name}</h1>
           {p.brand && <p className="mt-2 text-lg font-semibold text-gold-dark">By {p.brand}</p>}
           <p className="mt-3 text-xl leading-relaxed text-charcoal/90">{p.tagline}</p>
-          <p className="mt-6 text-3xl font-bold text-ink">{p.price_kobo ? formatNaira(p.price_kobo) : "Price on request"}{p.size_label && <span className="ml-3 text-lg font-normal text-charcoal/85">{p.price_kobo ? "for " : ""}{p.size_label}</span>}</p>
+          <p className="mt-6 text-3xl font-bold text-ink">{p.price_kobo ? formatNaira(p.price_kobo) : "Price coming soon"}{p.size_label && <span className="ml-3 text-lg font-normal text-charcoal/85">{p.price_kobo ? "for " : ""}{p.size_label}</span>}</p>
           <div className="mt-6">
             {p.price_kobo ? <AddToCartButton withQuantity disabled={soldOut} className="btn-ink flex-1 sm:flex-none sm:px-10"
               line={{ kind: "product", id: p.id, slug: p.slug, name: p.name, unitKobo: p.price_kobo, art: p.art, imageUrl: p.image_url, meta: p.size_label }} /> : (
               <div className="flex flex-col gap-3 sm:flex-row">
-                <AskPrice name={p.name} className="btn-ink" />
                 <a href={telHref(siteConfig.phone)} className="btn-dark-outline"><PhoneIcon className="h-5 w-5" /> Call us</a>
               </div>
             )}

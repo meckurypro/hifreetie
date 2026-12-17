@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckIcon } from "@/components/Icons";
 
-const TOPICS = ["General enquiry", "Herbal supplements", "Tourism and travel", "Event planning", "Education and training", "Guidance and counselling", "Business services", "Food and catering", "Partnerships and investments"];
+const TOPICS = ["General enquiry", "Tourism and travel", "Event planning", "Food and catering", "Education and training", "Guidance and counselling", "Business services", "Herbal products", "Partnerships and investments"];
 
 export function ContactForm({ defaultTopic = "General enquiry", dark = false }: { defaultTopic?: string; dark?: boolean }) {
   const topics = TOPICS.includes(defaultTopic) ? TOPICS : [defaultTopic, ...TOPICS];

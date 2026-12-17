@@ -7,7 +7,7 @@ import { TalkToUs } from "@/components/TalkToUs";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
-  title: "Herbal supplements",
+  title: "Herbal shop",
   description: "Herbal drinks, tonics, capsules and tablets from Hifreety Resources Ltd in Lagos.",
   alternates: { canonical: "/shop" },
 };

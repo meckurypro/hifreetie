@@ -23,7 +23,7 @@ export default function AboutPage() {
 
       <section className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
         <div className="space-y-5 text-lg leading-relaxed text-charcoal/90">
-          <p className="font-display text-[1.7rem] leading-snug text-ink sm:text-3xl sm:leading-snug">Hifreety Resources Ltd works across health, travel, food, education, events and business services.</p>
+          <p className="font-display text-[1.7rem] leading-snug text-ink sm:text-3xl sm:leading-snug">Hifreety Resources Ltd works across travel, events, food, education, counselling, business services and herbal wellness.</p>
           <p>Whatever you come to us for, you deal with one team and one standard of care. We develop ventures that inspire confidence, promote growth and deliver lasting value.</p>
         </div>
         <dl className="space-y-6 border-l-2 border-gold pl-7">

@@ -6,7 +6,7 @@ export const siteConfig = {
   tagline: "Building experiences. Creating value. Transforming lives.",
   motto: "Excellence in every experience.",
   description:
-    "Hifreety Resources Ltd is a Lagos-based multi-sector enterprise: herbal supplements, tourism and travel, food and catering, education and training, event planning and business services.",
+    "Hifreety Resources Ltd is a Lagos-based company offering travel, event planning, catering, education and training, counselling, business advice and herbal products.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "favourmorah888@gmail.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+234 814 581 9343",

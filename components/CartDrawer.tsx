@@ -36,7 +36,7 @@ export function CartDrawer() {
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <BagIcon className="h-10 w-10 text-gold-dark" />
             <p className="font-display text-2xl">Nothing here yet</p>
-            <p className="text-charcoal/85">Add a herbal supplement or book a service to get started.</p>
+            <p className="text-charcoal/85">Book a service or add a product to get started.</p>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <Link href="/shop" onClick={closeDrawer} className="btn-ink">Shop supplements</Link>
               <Link href="/services" onClick={closeDrawer} className="btn-dark-outline">View services</Link>

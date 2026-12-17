@@ -4,7 +4,6 @@ import type { Product } from "@/lib/types";
 import { formatNaira } from "@/lib/money";
 import { ART_GROUND, ProductArt } from "@/components/ProductArt";
 import { AddToCartButton } from "@/components/AddToCartButton";
-import { AskPrice } from "@/components/AskPrice";
 
 export function ProductVisual({ p, className = "" }: { p: Product; className?: string }) {
   return (
@@ -25,10 +24,10 @@ export function ProductCard({ p }: { p: Product }) {
       <Link href={`/shop/${p.slug}`} tabIndex={-1} aria-hidden="true"><ProductVisual p={p} className="aspect-[4/4.5]" /></Link>
       <h3 className="mt-5 text-[1.45rem] leading-snug"><Link href={`/shop/${p.slug}`} className="underline-offset-4 hover:underline">{p.name}</Link></h3>
       <p className="mt-1.5 text-charcoal/85">{p.tagline}</p>
-      <p className="mb-5 mt-3 text-lg font-bold text-ink">{p.price_kobo ? formatNaira(p.price_kobo) : "Price on request"}{p.size_label && <span className="ml-2 text-base font-normal text-charcoal/80">{p.price_kobo ? "for " : ""}{p.size_label}</span>}</p>
+      <p className="mb-5 mt-3 text-lg font-bold text-ink">{p.price_kobo ? formatNaira(p.price_kobo) : "Price coming soon"}{p.size_label && <span className="ml-2 text-base font-normal text-charcoal/80">{p.price_kobo ? "for " : ""}{p.size_label}</span>}</p>
       <div className="mt-auto grid gap-3">
         <Link href={`/shop/${p.slug}`} aria-label={`See details of ${p.name}`} className="btn-dark-outline w-full">See details</Link>
-        {p.price_kobo ? <AddToCartButton disabled={soldOut} line={{ kind: "product", id: p.id, slug: p.slug, name: p.name, unitKobo: p.price_kobo, art: p.art, imageUrl: p.image_url, meta: p.size_label }} /> : <AskPrice name={p.name} />}
+        {p.price_kobo ? <AddToCartButton disabled={soldOut} line={{ kind: "product", id: p.id, slug: p.slug, name: p.name, unitKobo: p.price_kobo, art: p.art, imageUrl: p.image_url, meta: p.size_label }} /> : null}
       </div>
     </article>
   );

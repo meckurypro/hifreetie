@@ -9,8 +9,8 @@ import { BagIcon, ChevronIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } fr
 import { siteConfig, telHref, whatsappHref } from "@/lib/config";
 
 const NAV = [
-  { href: "/shop", label: "Shop" },
   { href: "/services", label: "Services" },
+  { href: "/shop", label: "Herbal shop" },
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
 ];
